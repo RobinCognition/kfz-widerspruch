@@ -1,0 +1,16 @@
+{
+  "name": "kfz-widerspruch",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check lib/ruleEngine.js && node --check lib/demos.js && node --check public/app.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.2",
+    "pdf-parse": "^2.4.5"
+  }
+}
