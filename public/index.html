@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prüfberichte auswerten und ein Antwortschreiben für die Versicherung vorbereiten.">
+  <title>Werkstatt-Check · Prüfbericht-Widerspruch</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="brand" href="/" aria-label="Werkstatt-Check Startseite">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6h12M6 12h6m-6 6h4m4-1 2 2 4-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Werkstatt-Check
+    </a>
+    <span class="header-note">Für Kfz-Werkstätten</span>
+  </div></header>
+
+  <section class="hero" aria-labelledby="title"><div class="shell hero-inner">
+    <div>
+      <p class="eyebrow">Schadenabrechnung</p>
+      <h1 id="title">Kürzungen im<br class="desktop-break"> Prüfbericht prüfen.</h1>
+      <p class="hero-text">Erkennen Sie gekürzte Positionen und bereiten Sie ein Antwortschreiben an die Versicherung vor.</p>
+    </div>
+    <ol class="steps" aria-label="Ablauf">
+      <li><span>01</span> Bericht hinzufügen</li>
+      <li><span>02</span> Kürzungen ansehen</li>
+      <li><span>03</span> Schreiben vorbereiten</li>
+    </ol>
+  </div></section>
+
+  <main class="shell">
+    <section class="examples" aria-labelledby="demo-title">
+      <div class="examples-intro"><h2 id="demo-title">Einfach ausprobieren</h2><p>Mit fiktiven Fällen, ohne eigene Datei.</p></div>
+      <div id="demos" class="demo-buttons"><p>Musterberichte werden geladen …</p></div>
+    </section>
+
+    <form id="case-form" novalidate>
+      <div class="workbench">
+        <section class="card" aria-labelledby="report-title">
+          <div class="card-heading"><span class="step">01</span><div><h2 id="report-title">Prüfbericht hinzufügen</h2><p>PDF auswählen oder Berichtstext einfügen.</p></div></div>
+          <div id="drop-zone" class="drop-zone">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <button id="pick-file" class="button button-light" type="button">PDF auswählen</button>
+            <input id="file" type="file" accept=".pdf,application/pdf" hidden>
+            <span>oder hier ablegen · max. 10 MB</span>
+          </div>
+          <label for="report">Berichtstext <span class="muted">· Alternative zum PDF</span></label>
+          <textarea id="report" maxlength="60000" rows="5" placeholder="Beispiel: Verbringungskosten – Abzug 165,00 €"></textarea>
+          <p class="field-note">Am besten eine Position pro Zeile mit dem jeweiligen Nettoabzug.</p>
+        </section>
+
+        <section class="card" aria-labelledby="metadata-title">
+          <div class="card-heading"><span class="step">02</span><div><h2 id="metadata-title">Falldaten ergänzen</h2><p>Optional. Wir übernehmen erkannte Angaben aus dem Bericht.</p></div></div>
+          <div class="metadata">
+            <label>Werkstattname<input name="werkstatt" maxlength="160" placeholder="z. B. Kfz-Service Müller"></label>
+            <label>Versicherung<input name="versicherung" maxlength="160"></label>
+            <label>Schadennummer<input name="schaden" maxlength="160"></label>
+            <label>Kennzeichen<input name="kennzeichen" maxlength="160"></label>
+            <label>Rechnungsnummer<input name="rechnung" maxlength="160"></label>
+            <label>Prüfstelle<input name="pruefstelle" maxlength="160"></label>
+          </div>
+        </section>
+      </div>
+      <div class="form-actions">
+        <button class="button button-primary" id="analyze" type="submit">Kürzungen prüfen <span aria-hidden="true">→</span></button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <section class="card results" id="results" aria-labelledby="results-title" hidden>
+      <div class="card-heading"><span class="step">03</span><div><h2 id="results-title" tabindex="-1">Ergebnis der Prüfung</h2><p>Erkannte Kürzungen sind keine bestätigten Ansprüche.</p></div></div>
+      <div class="totals" id="totals" hidden>
+        <div><span>Erfasste Kürzungen netto</span><strong id="net"></strong></div>
+        <div><span>Rechnerisch brutto · 19 %</span><strong id="gross"></strong></div>
+      </div>
+      <p class="field-note" id="basis-note" hidden></p>
+      <p class="notice" id="empty" hidden>Kein eindeutiger Kürzungsbetrag gefunden. Übernehmen Sie eine Position pro Zeile mit dem Nettoabzug, z. B. „Probefahrt – Abzug 48,50 €“.</p>
+      <p class="notice" id="kasko" hidden>Kaskofall erkannt: Maßgeblich ist Ihr Versicherungsvertrag. Haftpflichtrecht ist nicht ohne Weiteres übertragbar.</p>
+      <p class="notice" id="automation" hidden>Hinweis auf einen Prüfdienstleister oder automatisierte Prüfung. Das allein beweist keine ausschließlich automatisierte Entscheidung.</p>
+      <ul id="items" class="items"></ul>
+      <div class="notice" id="review" hidden>
+        <h3>Nicht eingerechnete Zeilen</h3><p>Bitte mit dem Original abgleichen und bei Bedarf in der Eingabe korrigieren.</p><ul id="review-lines"></ul>
+      </div>
+    </section>
+
+    <section id="letter-panel" class="card letter-panel" aria-labelledby="letter-title" hidden>
+      <div class="card-heading"><span class="step">04</span><div><h2 id="letter-title">Widerspruchsschreiben</h2><p>Bearbeitbare Vorlage. Bitte Beträge, Adressen, Anspruchsberechtigung und Anlagen vor Versand prüfen.</p></div></div>
+      <label for="letter">Ihr Schreiben</label>
+      <textarea id="letter" rows="16" spellcheck="true"></textarea>
+      <div class="letter-actions">
+        <button class="button button-primary" type="button" id="copy">Schreiben kopieren</button>
+        <button class="button button-light" type="button" id="print">Drucken / als PDF speichern</button>
+        <button class="button button-light" type="button" id="email">E-Mail-Entwurf öffnen</button>
+      </div>
+      <p id="letter-status" class="status" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-inner">
+    <p>Arbeitshilfe für deutsche Schadensfälle · Keine Rechtsberatung.</p>
+    <div><button type="button" data-dialog="impressum">Impressum</button><button type="button" data-dialog="datenschutz">Datenschutz</button></div>
+  </div></footer>
+
+  <dialog id="impressum" aria-labelledby="impressum-title">
+    <h2 id="impressum-title">Impressum</h2>
+    <address>Fynn Gruoner<br>Egonstrasse 19<br>79106 Freiburg im Breisgau<br><a href="mailto:colingruoner492@gmail.com">colingruoner492@gmail.com</a></address>
+    <form method="dialog"><button class="button button-light">Schließen</button></form>
+  </dialog>
+  <dialog id="datenschutz" aria-labelledby="datenschutz-title">
+    <h2 id="datenschutz-title">Datenschutz</h2>
+    <p>Kontakt: Fynn Gruoner, Egonstrasse 19, 79106 Freiburg im Breisgau, <a href="mailto:colingruoner492@gmail.com">colingruoner492@gmail.com</a>.</p>
+    <p>PDFs, Berichtstexte und eingegebene Falldaten werden für die Textextraktion und Auswertung an den Server gesendet und von der App nur im Arbeitsspeicher verarbeitet. Sie legt keine Berichte auf der Festplatte oder in einer Datenbank ab. Keine externen Analyse-APIs, kein Tracking und keine Cookies durch die App.</p>
+    <p>Der Hosting-Anbieter kann technische Verbindungsdaten wie IP-Adresse und Zeitpunkt verarbeiten. Bitte nur notwendige Angaben eingeben und personenbezogene Daten möglichst vorher schwärzen oder durch Platzhalter ersetzen. Kopieren, Drucken und E-Mail-Entwurf übergeben Daten an die jeweiligen Programme auf Ihrem Gerät.</p>
+    <form method="dialog"><button class="button button-light">Schließen</button></form>
+  </dialog>
+  <pre id="print-sheet" hidden></pre>
+</body>
+</html>
