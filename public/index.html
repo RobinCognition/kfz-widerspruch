@@ -10,39 +10,39 @@
   <script defer src="/app.js"></script>
 </head>
 <body>
+  <div class="institutional"><div class="shell institutional-inner">
+    <span>Fachwerkzeug für freie Kfz-Werkstätten</span>
+    <span>Berichtsdaten nur im Arbeitsspeicher</span>
+    <span>Freiburg im Breisgau</span>
+  </div></div>
   <header class="site-header"><div class="shell header-inner">
     <a class="brand" href="/" aria-label="Werkstatt-Check Startseite">
-      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6h12M6 12h6m-6 6h4m4-1 2 2 4-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Werkstatt-Check
     </a>
-    <span class="header-note">Für Kfz-Werkstätten</span>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <a href="#pruefung">Prüfung</a>
+      <a href="#rechtsgrundlagen">Rechtsgrundlagen</a>
+      <button type="button" data-dialog="impressum">Impressum</button>
+      <button type="button" data-dialog="datenschutz">Datenschutz</button>
+    </nav>
   </div></header>
 
-  <section class="hero" aria-labelledby="title"><div class="shell hero-inner">
-    <div>
-      <p class="eyebrow">Schadenabrechnung</p>
-      <h1 id="title">Kürzungen im<br class="desktop-break"> Prüfbericht prüfen.</h1>
-      <p class="hero-text">Erkennen Sie gekürzte Positionen und bereiten Sie ein Antwortschreiben an die Versicherung vor.</p>
-    </div>
-    <ol class="steps" aria-label="Ablauf">
-      <li><span>01</span> Bericht hinzufügen</li>
-      <li><span>02</span> Kürzungen ansehen</li>
-      <li><span>03</span> Schreiben vorbereiten</li>
-    </ol>
-  </div></section>
-
-  <main class="shell">
+  <main class="shell" id="pruefung">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">Kfz-Schadenabrechnung</p>
+      <h1 id="title">Prüfbericht zur Reparaturrechnung</h1>
+      <p>Rechnungskürzungen erfassen, fachliche Hinweise prüfen und eine Stellungnahme für die Versicherung vorbereiten.</p>
+    </section>
     <section class="examples" aria-labelledby="demo-title">
-      <div class="examples-intro"><h2 id="demo-title">Einfach ausprobieren</h2><p>Mit fiktiven Fällen, ohne eigene Datei.</p></div>
+      <div class="examples-intro"><h2 id="demo-title">Musterberichte</h2><p>Fiktive Fälle ohne Kundendaten</p></div>
       <div id="demos" class="demo-buttons"><p>Musterberichte werden geladen …</p></div>
     </section>
 
     <form id="case-form" novalidate>
       <div class="workbench">
         <section class="card" aria-labelledby="report-title">
-          <div class="card-heading"><span class="step">01</span><div><h2 id="report-title">Prüfbericht hinzufügen</h2><p>PDF auswählen oder Berichtstext einfügen.</p></div></div>
+          <div class="card-heading"><h2 id="report-title">1. Prüfbericht erfassen</h2><p>PDF auswählen oder Berichtstext einfügen.</p></div>
           <div id="drop-zone" class="drop-zone">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <button id="pick-file" class="button button-light" type="button">PDF auswählen</button>
             <input id="file" type="file" accept=".pdf,application/pdf" hidden>
             <span>oder hier ablegen · max. 10 MB</span>
@@ -53,7 +53,7 @@
         </section>
 
         <section class="card" aria-labelledby="metadata-title">
-          <div class="card-heading"><span class="step">02</span><div><h2 id="metadata-title">Falldaten ergänzen</h2><p>Optional. Wir übernehmen erkannte Angaben aus dem Bericht.</p></div></div>
+          <div class="card-heading"><h2 id="metadata-title">2. Falldaten ergänzen</h2><p>Optional. Erkannte Angaben werden aus dem Bericht übernommen.</p></div>
           <div class="metadata">
             <label>Werkstattname<input name="werkstatt" maxlength="160" placeholder="z. B. Kfz-Service Müller"></label>
             <label>Versicherung<input name="versicherung" maxlength="160"></label>
@@ -65,13 +65,13 @@
         </section>
       </div>
       <div class="form-actions">
-        <button class="button button-primary" id="analyze" type="submit">Kürzungen prüfen <span aria-hidden="true">→</span></button>
+        <button class="button button-primary" id="analyze" type="submit">Kürzungen prüfen</button>
         <p id="status" class="status" role="status" aria-live="polite"></p>
       </div>
     </form>
 
     <section class="card results" id="results" aria-labelledby="results-title" hidden>
-      <div class="card-heading"><span class="step">03</span><div><h2 id="results-title" tabindex="-1">Ergebnis der Prüfung</h2><p>Erkannte Kürzungen sind keine bestätigten Ansprüche.</p></div></div>
+      <div class="card-heading"><h2 id="results-title" tabindex="-1">3. Ergebnis der Prüfung</h2><p>Erkannte Kürzungen sind keine bestätigten Ansprüche.</p></div>
       <div class="totals" id="totals" hidden>
         <div><span>Erfasste Kürzungen netto</span><strong id="net"></strong></div>
         <div><span>Rechnerisch brutto · 19 %</span><strong id="gross"></strong></div>
@@ -80,16 +80,26 @@
       <p class="notice" id="empty" hidden>Kein eindeutiger Kürzungsbetrag gefunden. Übernehmen Sie eine Position pro Zeile mit dem Nettoabzug, z. B. „Probefahrt – Abzug 48,50 €“.</p>
       <p class="notice" id="kasko" hidden>Kaskofall erkannt: Maßgeblich ist Ihr Versicherungsvertrag. Haftpflichtrecht ist nicht ohne Weiteres übertragbar.</p>
       <p class="notice" id="automation" hidden>Hinweis auf einen Prüfdienstleister oder automatisierte Prüfung. Das allein beweist keine ausschließlich automatisierte Entscheidung.</p>
-      <ul id="items" class="items"></ul>
+      <table id="findings" class="findings" role="table" aria-label="Erfasste Kürzungspositionen" hidden>
+        <thead role="rowgroup"><tr role="row">
+          <th scope="col" role="columnheader">Position</th>
+          <th scope="col" role="columnheader">Kürzungsgrund <small>Angabe im Prüfbericht</small></th>
+          <th scope="col" role="columnheader" class="amount">Betrag netto</th>
+          <th scope="col" role="columnheader">Rechtsgrundlage / BGH-Verweis</th>
+        </tr></thead>
+        <tbody id="items" role="rowgroup"></tbody>
+      </table>
       <div class="notice" id="review" hidden>
         <h3>Nicht eingerechnete Zeilen</h3><p>Bitte mit dem Original abgleichen und bei Bedarf in der Eingabe korrigieren.</p><ul id="review-lines"></ul>
       </div>
     </section>
 
     <section id="letter-panel" class="card letter-panel" aria-labelledby="letter-title" hidden>
-      <div class="card-heading"><span class="step">04</span><div><h2 id="letter-title">Widerspruchsschreiben</h2><p>Bearbeitbare Vorlage. Bitte Beträge, Adressen, Anspruchsberechtigung und Anlagen vor Versand prüfen.</p></div></div>
-      <label for="letter">Ihr Schreiben</label>
-      <textarea id="letter" rows="16" spellcheck="true"></textarea>
+      <div class="card-heading"><h2 id="letter-title">4. Widerspruchsschreiben</h2><p>Bearbeitbare Vorlage. Bitte Beträge, Adressen, Anspruchsberechtigung und Anlagen vor Versand prüfen.</p></div>
+      <div class="letter-draft">
+        <label for="letter">Briefentwurf</label>
+        <textarea id="letter" class="letter-paper" rows="16" spellcheck="true"></textarea>
+      </div>
       <div class="letter-actions">
         <button class="button button-primary" type="button" id="copy">Schreiben kopieren</button>
         <button class="button button-light" type="button" id="print">Drucken / als PDF speichern</button>
@@ -97,11 +107,20 @@
       </div>
       <p id="letter-status" class="status" role="status"></p>
     </section>
+
+    <section class="references" id="rechtsgrundlagen" aria-labelledby="references-title">
+      <h2 id="references-title">Rechtsgrundlagen</h2>
+      <p>Im Haftpflichtfall richtet sich der erforderliche Herstellungsaufwand nach § 249 BGB. Bei Kasko sind der Versicherungsvertrag und der vereinbarte Tarif maßgeblich. Hinweise zur Rechtsprechung und zu Herstellervorgaben stehen bei der jeweiligen Position.</p>
+      <p>Art. 22 DSGVO kann bei ausschließlich automatisierten Entscheidungen mit rechtlicher oder ähnlich erheblicher Wirkung für eine natürliche Person einschlägig sein. Ein Prüfbericht allein belegt das nicht.</p>
+    </section>
   </main>
 
   <footer class="site-footer"><div class="shell footer-inner">
-    <p>Arbeitshilfe für deutsche Schadensfälle · Keine Rechtsberatung.</p>
-    <div><button type="button" data-dialog="impressum">Impressum</button><button type="button" data-dialog="datenschutz">Datenschutz</button></div>
+    <div>
+      <address>Fynn Gruoner · Egonstrasse 19 · 79106 Freiburg im Breisgau · <a href="mailto:colingruoner492@gmail.com">colingruoner492@gmail.com</a></address>
+      <p>Arbeitshilfe für deutsche Schadensfälle · Keine Rechtsberatung.</p>
+    </div>
+    <div class="site-nav"><button type="button" data-dialog="impressum">Impressum</button><button type="button" data-dialog="datenschutz">Datenschutz</button></div>
   </div></footer>
 
   <dialog id="impressum" aria-labelledby="impressum-title">

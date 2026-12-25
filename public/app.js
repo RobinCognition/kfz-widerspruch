@@ -68,19 +68,21 @@ function draw(result) {
   $("empty").hidden = hasItems;
   $("kasko").hidden = !result.kasko;
   $("automation").hidden = !result.automationHint;
+  $("findings").hidden = !hasItems;
   $("items").replaceChildren(...result.items.map((item) => {
-    const li = document.createElement("li");
-    const heading = document.createElement("div");
-    heading.className = "item-heading";
-    const title = document.createElement("strong");
-    const amount = document.createElement("span");
-    const argument = document.createElement("p");
-    title.textContent = item.label;
-    amount.textContent = money.format(item.cents / 100);
-    argument.textContent = item.argument;
-    heading.append(title, amount);
-    li.append(heading, argument);
-    return li;
+    const row = document.createElement("tr");
+    row.setAttribute("role", "row");
+    const position = document.createElement("th");
+    position.scope = "row";
+    position.setAttribute("role", "rowheader");
+    position.textContent = item.label;
+    row.append(
+      position,
+      findingCell("source", item.source, "Kürzungsgrund laut Bericht"),
+      findingCell("amount", money.format(item.cents / 100), "Netto"),
+      findingCell("argument", item.argument, "Rechtsgrundlage / BGH-Verweis"),
+    );
+    return row;
   }));
   $("review").hidden = !result.review.length;
   $("review-lines").replaceChildren(...result.review.map(({ source, reason }) => {
@@ -93,6 +95,18 @@ function draw(result) {
   $("letter-panel").hidden = !hasItems;
   $("results").hidden = false;
   $("results-title").focus();
+}
+
+function findingCell(className, text, mobileTitle) {
+  const cell = document.createElement("td");
+  cell.className = className;
+  cell.setAttribute("role", "cell");
+  const title = document.createElement("span");
+  title.className = "mobile-label";
+  title.setAttribute("aria-hidden", "true");
+  title.textContent = mobileTitle;
+  cell.append(title, text);
+  return cell;
 }
 
 async function runAnalysis() {
